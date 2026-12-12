@@ -3,7 +3,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.5.14</version>
+    <version>4.0.10</version>
     <relativePath/>
   </parent>
   <groupId>lk.ousl.luxeretail</groupId>
@@ -16,12 +16,22 @@
   </modules>
   <properties>
     <java.version>21</java.version>
+    <jackson-2-bom.version>2.21.7</jackson-2-bom.version>
+    <netty.version>4.1.137.Final</netty.version>
     <aws.sdk.version>2.37.5</aws.sdk.version>
-    <spring-framework.version>6.2.19</spring-framework.version>
-    <tomcat.version>10.1.56</tomcat.version>
   </properties>
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-fileupload2-core</artifactId>
+        <version>2.0.0-M4</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-fileupload2-jakarta-servlet6</artifactId>
+        <version>2.0.0-M4</version>
+      </dependency>
       <dependency>
         <groupId>software.amazon.awssdk</groupId>
         <artifactId>bom</artifactId>

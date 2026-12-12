@@ -29,7 +29,7 @@ Resources:
     Properties:
       StageName: prod
       Cors:
-        AllowOrigin: "'*'"
+        AllowOrigin: !Sub "'https://${WebsiteDistribution.DomainName}'"
         AllowHeaders: "'Content-Type,X-Admin-Token'"
         AllowMethods: "'GET,POST,PUT,OPTIONS'"
       MethodSettings:
@@ -90,6 +90,7 @@ Resources:
       Environment:
         Variables:
           MAIN_CLASS: lk.ousl.luxeretail.InventoryApplication
+          FRONTEND_ORIGIN: !Sub "https://${WebsiteDistribution.DomainName}"
           INVENTORY_TABLE: !Ref InventoryTable
           ADMIN_SECRET: !Ref AdminSecret
       Policies:
@@ -118,6 +119,7 @@ Resources:
       Environment:
         Variables:
           MAIN_CLASS: lk.ousl.luxeretail.OrderApplication
+          FRONTEND_ORIGIN: !Sub "https://${WebsiteDistribution.DomainName}"
           ORDER_TABLE: !Ref OrderTable
           ORDER_QUEUE_URL: !Ref OrderQueue
       Policies:

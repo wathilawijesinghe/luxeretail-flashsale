@@ -8,7 +8,7 @@ import software.amazon.awssdk.services.dynamodb.model.*;
 import software.amazon.awssdk.services.sqs.SqsClient;
 
 @RestController
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "${FRONTEND_ORIGIN}")
 @RequestMapping("/orders")
 public class OrderController {
     private final DynamoDbClient db = DynamoDbClient.create();

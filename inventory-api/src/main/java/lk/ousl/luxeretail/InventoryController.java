@@ -10,7 +10,7 @@ import software.amazon.awssdk.services.dynamodb.model.*;
 import software.amazon.awssdk.services.secretsmanager.SecretsManagerClient;
 
 @RestController
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "${FRONTEND_ORIGIN}")
 @RequestMapping("/inventory")
 public class InventoryController {
     private final DynamoDbClient db = DynamoDbClient.create();

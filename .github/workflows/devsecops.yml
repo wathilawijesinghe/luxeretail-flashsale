@@ -20,28 +20,32 @@ jobs:
       - name: Maven build and tests
         run: mvn -B clean verify
       - name: SonarQube quality gate
+        if: github.event_name != 'pull_request'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+          SONAR_HOST_URL: https://sonarcloud.io
         run: |
           mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-            -Dsonar.projectKey="${{ vars.SONAR_PROJECT_KEY }}" \
+            -Dsonar.projectKey="ruwantha123-luxeretail-flashsale" \
+            -Dsonar.organization="ruwantha123-luxeretail" \
             -Dsonar.qualitygate.wait=true
       - name: Build both Lambda containers
         run: |
           docker build -t luxeretail-inventory:ci inventory-api
           docker build -t luxeretail-order:ci order-api
       - name: Trivy inventory scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.33.1
         with:
           image-ref: luxeretail-inventory:ci
+          version: v0.69.3
           severity: HIGH,CRITICAL
           exit-code: '1'
           format: table
       - name: Trivy order scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.33.1
         with:
           image-ref: luxeretail-order:ci
+          version: v0.69.3
           severity: HIGH,CRITICAL
           exit-code: '1'
           format: table
