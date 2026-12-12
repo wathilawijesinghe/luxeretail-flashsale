@@ -31,8 +31,8 @@ jobs:
             -Dsonar.qualitygate.wait=true
       - name: Build both Lambda containers
         run: |
-          docker build -t luxeretail-inventory:ci inventory-api
-          docker build -t luxeretail-order:ci order-api
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false --load -t luxeretail-inventory:ci inventory-api
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false --load -t luxeretail-order:ci order-api
       - name: Trivy inventory scan
         uses: aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8 # v0.33.1
         with:
