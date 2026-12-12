@@ -79,7 +79,7 @@ jobs:
         run: |
           sam validate --template template.yaml
           sam deploy --template-file template.yaml --stack-name luxeretail-demo \
-            --capabilities CAPABILITY_IAM --resolve-s3 --no-confirm-changeset --no-fail-on-empty-changeset \
+            --capabilities CAPABILITY_IAM --resolve-s3 --image-repositories "InventoryFunction=$REGISTRY/luxeretail-inventory" --image-repositories "OrderFunction=$REGISTRY/luxeretail-order" --image-repositories "OrderWorkerFunction=$REGISTRY/luxeretail-order" --no-confirm-changeset --no-fail-on-empty-changeset \
             --parameter-overrides "InventoryImage=$REGISTRY/luxeretail-inventory:$GITHUB_SHA" \
             "OrderImage=$REGISTRY/luxeretail-order:$GITHUB_SHA" "MonthlyBudget=10"
       - name: Publish storefront to private S3
