@@ -72,6 +72,7 @@ Resources:
   AdminSecret:
     Type: AWS::SecretsManager::Secret
     Properties:
+      Name: !Sub "${AWS::StackName}-admin-token"
       Description: Demo admin token; do not expose it in the frontend or repository.
       GenerateSecretString:
         PasswordLength: 32
